@@ -17,13 +17,13 @@ export class App {
    protected readonly touchedKey = signal<PianoKey | null>(null)
 
    protected checkKey(key: PianoKey): void {
-      if (this.touchedKey() === this.note()) {
+      if (this.touchedKey()?.includes(this.note())) {
          // Already found; the next note is on its way.
          return
       }
 
       this.touchedKey.set(key)
-      if (key === this.note()) {
+      if (key.includes(this.note())) {
          setTimeout(() => {
             this.note.update(randomNote)
             this.touchedKey.set(null)

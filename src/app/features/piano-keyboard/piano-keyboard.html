@@ -1,22 +1,13 @@
 @for (octave of octaves; track octave) {
    <div class="octave">
-      @for (note of notes; track note) {
+      @for (key of keys; track key) {
          <button
             appHeldKey
-            class="white-key"
             type="button"
-            [attr.aria-label]="note"
-            (pointerdown)="touched.emit(note)"
+            [class]="isBlack(key) ? 'black-key' : 'white-key'"
+            [attr.aria-label]="key.join(' / ')"
+            (pointerdown)="touched.emit(key)"
          ></button>
-         @if (hasBlackKeyAfter(note)) {
-            <button
-               appHeldKey
-               class="black-key"
-               type="button"
-               aria-label="Black key"
-               (pointerdown)="touched.emit('black')"
-            ></button>
-         }
       }
    </div>
 }

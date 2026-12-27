@@ -1,11 +1,27 @@
-export const NOTES = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'] as const
-export type Note = (typeof NOTES)[number]
+/** A key by its names: one for a white key, two for a black one. */
+export type PianoKey = readonly string[]
 
-/** What a key is to the player: its note, or just a black key, because the game does not teach their names. */
-export type PianoKey = Note | 'black'
+/** The keys of one octave, from left to right. */
+export const KEYS: readonly PianoKey[] = [
+   ['Do'],
+   ['Do♯', 'Re♭'],
+   ['Re'],
+   ['Re♯', 'Mi♭'],
+   ['Mi'],
+   ['Fa'],
+   ['Fa♯', 'Sol♭'],
+   ['Sol'],
+   ['Sol♯', 'La♭'],
+   ['La'],
+   ['La♯', 'Si♭'],
+   ['Si'],
+]
 
-/** Any note but the previous one. */
-export function randomNote(previous?: Note): Note {
-   const others = NOTES.filter((note) => note !== previous)
-   return others[Math.floor(Math.random() * others.length)]
+/** A name of any key but the one that has the previous name. */
+export function randomNote(previous = ''): string {
+   return pickRandom(pickRandom(KEYS.filter((key) => !key.includes(previous))))
+}
+
+function pickRandom<T>(items: readonly T[]): T {
+   return items[Math.floor(Math.random() * items.length)]
 }

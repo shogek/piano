@@ -3,5 +3,5 @@
    <app-check-icon />
 } @else if (isWrong()) {
    <app-cross-icon />
-   <p class="message">That was {{ touchedKey() === 'black' ? 'a black key' : touchedKey() }}</p>
+   <p class="message">That was {{ touchedKey()?.join(' / ') }}</p>
 }

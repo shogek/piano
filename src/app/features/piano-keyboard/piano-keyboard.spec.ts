@@ -3,16 +3,16 @@ import { PianoKeyboard } from './piano-keyboard'
 
 const OCTAVE = [
    'Do',
-   'Black key',
+   'Do♯ / Re♭',
    'Re',
-   'Black key',
+   'Re♯ / Mi♭',
    'Mi',
    'Fa',
-   'Black key',
+   'Fa♯ / Sol♭',
    'Sol',
-   'Black key',
+   'Sol♯ / La♭',
    'La',
-   'Black key',
+   'La♯ / Si♭',
    'Si',
 ]
 
@@ -23,6 +23,9 @@ describe('PianoKeyboard', () => {
 
       // Assert
       expect(getKeys(fixture).map((key) => key.ariaLabel)).toEqual([...OCTAVE, ...OCTAVE])
+      const blackKeys = getKeys(fixture).filter((key) => key.classList.contains('black-key'))
+      const sharps = OCTAVE.filter((label) => label.includes('♯'))
+      expect(blackKeys.map((key) => key.ariaLabel)).toEqual([...sharps, ...sharps])
    })
 
    it('should not show the names of the keys', async () => {
@@ -45,7 +48,7 @@ describe('PianoKeyboard', () => {
       }
 
       // Assert
-      const octave = OCTAVE.map((label) => (label === 'Black key' ? 'black' : label))
+      const octave = OCTAVE.map((label) => label.split(' / '))
       expect(touched).toEqual([...octave, ...octave])
    })
 
@@ -68,8 +71,8 @@ describe('PianoKeyboard', () => {
          fixture.detectChanges()
 
          // Assert
-         expect(whileBothHeld).toEqual(['Do', 'Black key'])
-         expect(heldKeys()).toEqual(['Black key'])
+         expect(whileBothHeld).toEqual(['Do', 'Do♯ / Re♭'])
+         expect(heldKeys()).toEqual(['Do♯ / Re♭'])
       },
    )
 })

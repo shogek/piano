@@ -4,7 +4,7 @@ This document is the product source of truth. When code or tests disagree with a
 
 ## Goal
 
-Teach which piano key plays which note, by name: Do, Re, Mi, Fa, Sol, La, Si. The game is played by touch on a Samsung Galaxy S22, whose screen is 360 × 780 CSS px, in portrait or landscape. A mouse works too. The game does not have to work with a computer keyboard or a screen reader.
+Teach which piano key plays which note, by name: Do, Re, Mi, Fa, Sol, La, Si, and the black keys between them, each by both its names: Do♯ or Re♭, Re♯ or Mi♭, Fa♯ or Sol♭, Sol♯ or La♭, La♯ or Si♭. The game is played by touch on a Samsung Galaxy S22, whose screen is 360 × 780 CSS px, in portrait or landscape. A mouse works too. The game does not have to work with a computer keyboard or a screen reader.
 
 ## Layout
 
@@ -15,11 +15,11 @@ Teach which piano key plays which note, by name: Do, Re, Mi, Fa, Sol, La, Si. Th
 
 ## Finding a note
 
-5. The game asks for a random note from Do to Si, never the same one twice in a row. It never asks for a black key.
+5. The game asks for a random key out of the twelve, white and black ones equally often, and never the same key twice in a row. It asks for a black key by one of its two names, picked at random.
 6. A key counts as pressed when the finger touches it, not when it lifts. It looks darker (a black key lighter) while it is held.
 7. In landscape, the key with the right name counts in either octave.
 8. After the right key, the top third turns green and shows a check mark. The next note comes 0.8 seconds later; keys pressed before that do nothing.
-9. After a wrong key, the top third turns red, shows a cross and names the pressed key, for example "That was Fa". The same note stays until its key is pressed. A black key is always wrong and is named "a black key".
+9. After a wrong key, the top third turns red, shows a cross and names the pressed key, for example "That was Fa". A black key is named by both its names: "That was Do♯ / Re♭". The same note stays until its key is pressed.
 
 ## Logo and home screen
 
