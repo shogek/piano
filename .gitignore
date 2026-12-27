@@ -38,7 +38,11 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+.playwright-mcp/
 
 # System files
 .DS_Store
 Thumbs.db
+.codex/config.toml
+.codex/hooks.json
+.codex/hooks/play-notification.ps1
