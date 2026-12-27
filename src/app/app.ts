@@ -2,12 +2,13 @@ import { Component, signal } from '@angular/core'
 import { type PianoKey, randomNote } from '@features/data/notes'
 import { NotePrompt } from '@features/note-prompt/note-prompt'
 import { PianoKeyboard } from '@features/piano-keyboard/piano-keyboard'
+import { SettingsButton } from '@features/settings-button/settings-button'
 
 /** How long the green result shows before the next note, in milliseconds. */
 const NEXT_NOTE_DELAY = 800
 
 @Component({
-   imports: [NotePrompt, PianoKeyboard],
+   imports: [NotePrompt, PianoKeyboard, SettingsButton],
    selector: 'app-root',
    styleUrl: './app.css',
    templateUrl: './app.html',

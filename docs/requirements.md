@@ -16,7 +16,7 @@ Teach which piano key plays which note, by name: Do, Re, Mi, Fa, Sol, La, Si, an
 ## Finding a note
 
 5. The game asks for a random key out of the twelve, white and black ones equally often, and never the same key twice in a row. It asks for a black key by one of its two names, picked at random.
-6. A key counts as pressed when the finger touches it, not when it lifts. It looks darker (a black key lighter) while it is held.
+6. A key counts as pressed when the finger touches it, not when it lifts. It changes shade while it is held.
 7. In landscape, the key with the right name counts in either octave.
 8. After the right key, the top third turns green and shows a check mark. The next note comes 0.8 seconds later; keys pressed before that do nothing.
 9. After a wrong key, the top third turns red, shows a cross and names the pressed key, for example "That was Fa". A black key is named by both its names: "That was Do♯ / Re♭". The same note stays until its key is pressed.
@@ -26,6 +26,13 @@ Teach which piano key plays which note, by name: Do, Re, Mi, Fa, Sol, La, Si, an
 10. The logo is three white keys and two black ones on a dark rounded square, with the middle white key green. It is the icon of the browser tab and of the phone's home screen. The game itself does not show it.
 11. Opened from the phone's home screen, the game hides the browser's address bar.
 
+## Theme
+
+12. A button showing a cog, in the top right corner, opens a small dialog with the theme as three radio buttons: **Light**, **Dark** and **System**. A choice applies at once, is remembered, and leaves the dialog open. Escape, the phone's back gesture or a tap outside the dialog closes it.
+13. **System** is the default theme. It follows the phone's setting, also when that changes while the game is open.
+14. In the dark theme the whole screen is dark: the white keys are dark grey, and the black keys are darker still. The browser's address bar takes the color of the page in both themes.
+15. Opened from the phone's home screen, the game starts with a dark screen in either theme, because that color cannot follow the theme.
+
 ## Not part of the game
 
-Sound, scores, saved progress, settings and a dark theme. On a phone in dark mode, the game keeps its light colors.
+Sound, scores and saved progress.

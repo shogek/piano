@@ -16,6 +16,31 @@
    --black-key: #1b1f21;
    --black-key-down: #4c5559;
    --key-edge: #6b7478;
+
+   /* Settings dialog */
+   --dialog: #ffffff;
+   --dialog-edge: #c9cfd1;
+   --backdrop: rgb(0 0 0 / 65%);
+}
+
+/* The colours above that differ in the dark theme. Settings and index.html set the attribute. */
+:root[data-theme='dark'] {
+   color-scheme: dark;
+
+   --page: #121917;
+   --ink: #e4e8e3;
+
+   --right: #1b6a3c;
+   --wrong: #982b24;
+
+   --white-key: #5b6569;
+   --white-key-down: #7f8a8e;
+   --black-key: #0b0e0f;
+   --black-key-down: #343c3f;
+   --key-edge: #0f1517;
+
+   --dialog: #1d2724;
+   --dialog-edge: #34413c;
 }
 
 body {

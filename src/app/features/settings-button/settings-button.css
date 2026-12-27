@@ -1,0 +1,62 @@
+/* Lies over the top right corner of the page. */
+:host {
+   position: fixed;
+   top: 4px;
+   right: 4px;
+}
+
+/* Its own background keeps the cog readable while the top of the screen is green or red. */
+button {
+   display: grid;
+   width: 44px;
+   height: 44px;
+   padding: 0;
+   place-items: center;
+   color: var(--ink);
+   background: var(--page);
+   border: 0;
+   border-radius: 50%;
+   font-size: 22px;
+   cursor: pointer;
+}
+
+dialog {
+   width: min(280px, calc(100% - 32px));
+   padding: 0;
+   color: var(--ink);
+   background: var(--dialog);
+   border: 1px solid var(--dialog-edge);
+   border-radius: 16px;
+   /* An opened dialog gets the focus, which the browser would draw a ring for. */
+   outline: none;
+}
+
+dialog::backdrop {
+   background: var(--backdrop);
+}
+
+.content {
+   padding: 16px 20px;
+}
+
+h2 {
+   margin: 0 0 4px;
+   font-size: 22px;
+}
+
+label {
+   display: flex;
+   min-height: 44px;
+   align-items: center;
+   gap: 12px;
+   font-size: 18px;
+   cursor: pointer;
+}
+
+input {
+   width: 20px;
+   height: 20px;
+   margin: 0;
+   accent-color: var(--ink);
+   cursor: pointer;
+}

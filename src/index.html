@@ -5,6 +5,24 @@
       <title>Piano</title>
       <base href="/" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="theme-color" content="#f7f5ee" />
+      <script>
+         // Before the first paint, so the wrong theme does not flash. Settings takes over once the app runs.
+         {
+            let theme = null
+            try {
+               theme = localStorage.getItem('piano.theme')
+            } catch {}
+            const isDark =
+               theme === 'dark' ||
+               (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+            document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+            if (isDark) {
+               // A copy of the dark --page in styles.css, for the phone's address bar.
+               document.querySelector('meta[name="theme-color"]').content = '#121917'
+            }
+         }
+      </script>
       <link rel="icon" href="favicon.ico" sizes="32x32" />
       <link rel="icon" type="image/svg+xml" href="favicon.svg" />
       <link rel="manifest" href="manifest.webmanifest" />

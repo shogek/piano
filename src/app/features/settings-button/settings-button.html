@@ -1,0 +1,20 @@
+<button type="button" aria-label="Settings" (click)="dialog.showModal()">
+   <app-settings-icon />
+</button>
+
+<dialog #dialog>
+   <div class="content">
+      <h2>Theme</h2>
+      @for (theme of themes; track theme) {
+         <label>
+            <input
+               type="radio"
+               name="theme"
+               [checked]="settings.theme() === theme"
+               (change)="settings.theme.set(theme)"
+            />
+            {{ theme | titlecase }}
+         </label>
+      }
+   </div>
+</dialog>
