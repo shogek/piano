@@ -1,0 +1,7 @@
+<p class="note">{{ note() }}</p>
+@if (isRight()) {
+   <app-check-icon />
+} @else if (isWrong()) {
+   <app-cross-icon />
+   <p class="message">That was {{ touchedKey() === 'black' ? 'a black key' : touchedKey() }}</p>
+}

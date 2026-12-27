@@ -1,1 +1,2 @@
-<h1>Piano</h1>
+<app-note-prompt [note]="note()" [touchedKey]="touchedKey()" />
+<app-piano-keyboard (touched)="checkKey($event)" />

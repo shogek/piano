@@ -16,7 +16,7 @@ Teach which piano key plays which note, by name: Do, Re, Mi, Fa, Sol, La, Si. Th
 ## Finding a note
 
 5. The game asks for a random note from Do to Si, never the same one twice in a row. It never asks for a black key.
-6. A key counts as pressed when the finger touches it, not when it lifts.
+6. A key counts as pressed when the finger touches it, not when it lifts. It looks darker (a black key lighter) while it is held.
 7. In landscape, the key with the right name counts in either octave.
 8. After the right key, the top third turns green and shows a check mark. The next note comes 0.8 seconds later; keys pressed before that do nothing.
 9. After a wrong key, the top third turns red, shows a cross and names the pressed key, for example "That was Fa". The same note stays until its key is pressed. A black key is always wrong and is named "a black key".

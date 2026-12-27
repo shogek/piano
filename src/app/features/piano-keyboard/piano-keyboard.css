@@ -1,0 +1,43 @@
+:host {
+   display: flex;
+}
+
+.octave {
+   display: flex;
+   flex: 1;
+}
+
+button {
+   padding: 0;
+   border: 1px solid var(--key-edge);
+   border-top: 0;
+   border-radius: 0 0 8px 8px;
+}
+
+.white-key {
+   flex: 1;
+   background: var(--white-key);
+}
+
+.white-key.is-held {
+   background: var(--white-key-down);
+}
+
+/* 0.6 of a white key wide. The margins take that width back, so it lies over the edge between two white keys. */
+.black-key {
+   z-index: 1;
+   width: calc(100% / 7 * 0.6);
+   height: 62%;
+   margin-inline: calc(100% / 7 * -0.3);
+   background: var(--black-key);
+}
+
+.black-key.is-held {
+   background: var(--black-key-down);
+}
+
+@media (orientation: portrait) {
+   .octave + .octave {
+      display: none;
+   }
+}

@@ -1,4 +1,30 @@
 :root {
    /* "only" stops browsers that darken light pages by themselves from doing so here. */
    color-scheme: only light;
+
+   --page: #f7f5ee;
+   --ink: #1f2a2e;
+
+   /* The top of the screen after a right or a wrong key */
+   --right: #1f7a45;
+   --wrong: #b3322a;
+   --result-ink: #ffffff;
+
+   /* Piano keys, and their colours while they are held down */
+   --white-key: #ffffff;
+   --white-key-down: #d5dadc;
+   --black-key: #1b1f21;
+   --black-key-down: #4c5559;
+   --key-edge: #6b7478;
+}
+
+body {
+   margin: 0;
+   background: var(--page);
+   font-family: system-ui, sans-serif;
+   /* Fast playing with several fingers must not scroll, zoom, refresh or select anything. */
+   overscroll-behavior: none;
+   touch-action: none;
+   user-select: none;
+   -webkit-tap-highlight-color: transparent;
 }
