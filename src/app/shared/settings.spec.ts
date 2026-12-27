@@ -109,6 +109,21 @@ describe('Settings', () => {
       expect(appliedTheme()).toBe('dark')
    })
 
+   it('should have the sound on until the player turns it off, also on the next visit', () => {
+      // Arrange
+      const settings = startSettings()
+      const soundAtFirst = settings.sound()
+
+      // Act
+      settings.sound.set(false)
+      TestBed.tick()
+      TestBed.resetTestingModule()
+
+      // Assert
+      expect(soundAtFirst).toBe(true)
+      expect(startSettings().sound()).toBe(false)
+   })
+
    it("should give the browser's address bar the background of the chosen theme", () => {
       // Arrange
       const addressBar = document.createElement('meta')

@@ -1,7 +1,12 @@
-<p class="note">{{ note() }}</p>
-@if (isRight()) {
-   <app-check-icon />
-} @else if (isWrong()) {
-   <app-cross-icon />
-   <p class="message">That was {{ touchedKey()?.join(' / ') }}</p>
+<!-- Drawn anew after each touch, so its animation starts from the beginning. -->
+@for (touch of [lastTouch()]; track touch) {
+   <p class="note">{{ note() }}</p>
+}
+@if (lastTouch(); as touch) {
+   @if (touch.isRight) {
+      <app-check-icon />
+   } @else {
+      <app-cross-icon />
+      <p class="message">That was {{ touch.key.join(' / ') }}</p>
+   }
 }

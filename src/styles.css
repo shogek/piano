@@ -16,6 +16,11 @@
    --black-key: #1b1f21;
    --black-key-down: #4c5559;
    --key-edge: #6b7478;
+   /* The front of a key that is up */
+   --white-key-front: rgb(0 0 0 / 14%);
+   --black-key-front: rgb(255 255 255 / 16%);
+
+   --spark: #ffb000;
 
    /* Settings dialog */
    --dialog: #ffffff;
@@ -52,4 +57,17 @@ body {
    touch-action: none;
    user-select: none;
    -webkit-tap-highlight-color: transparent;
+}
+
+/* For the note and the key after a wrong touch. */
+@keyframes shake {
+   20%,
+   60% {
+      transform: translateX(-6px);
+   }
+
+   40%,
+   80% {
+      transform: translateX(6px);
+   }
 }

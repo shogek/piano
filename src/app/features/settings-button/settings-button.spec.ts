@@ -5,11 +5,18 @@ import { SettingsButton } from './settings-button'
 
 function getParts(fixture: ComponentFixture<SettingsButton>) {
    const page: HTMLElement = fixture.nativeElement
-   const options = [...page.querySelectorAll('label')].map((label) => ({
+   const inputs = [...page.querySelectorAll('label')].map((label) => ({
       name: label.textContent?.trim(),
       input: label.control as HTMLInputElement,
    }))
-   return { button: page.querySelector('button')!, dialog: page.querySelector('dialog')!, options }
+   const options = inputs.filter(({ input }) => input.type === 'radio')
+   const sound = inputs.find(({ name }) => name === 'Sound')!.input
+   return {
+      button: page.querySelector('button')!,
+      dialog: page.querySelector('dialog')!,
+      options,
+      sound,
+   }
 }
 
 describe('SettingsButton', () => {
@@ -39,6 +46,23 @@ describe('SettingsButton', () => {
       // Assert
       expect(TestBed.inject(Settings).theme()).toBe('dark')
       expect(dialog.open).toBe(true)
+   })
+
+   it('should turn the sound off and on again', async () => {
+      // Arrange
+      const { sound } = getParts(await render(SettingsButton))
+      const settings = TestBed.inject(Settings)
+      const checkedAtFirst = sound.checked
+
+      // Act
+      sound.click()
+      const afterOneTap = settings.sound()
+      sound.click()
+
+      // Assert
+      expect(checkedAtFirst).toBe(true)
+      expect(afterOneTap).toBe(false)
+      expect(settings.sound()).toBe(true)
    })
 
    it('should close the dialog on a tap outside it, not on one inside', async () => {

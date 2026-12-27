@@ -1,3 +1,9 @@
-<app-note-prompt [note]="note()" [touchedKey]="touchedKey()" />
+<app-note-prompt [note]="note()" [lastTouch]="lastTouch()" />
 <app-settings-button />
-<app-piano-keyboard (touched)="checkKey($event)" />
+<app-piano-keyboard [lastTouch]="lastTouch()" (touched)="checkKey($event)" />
+<!-- Each right key gets sparks of its own, so they start from the beginning. -->
+@for (touch of [found()]; track touch) {
+   @if (touch) {
+      <app-sparks [x]="touch.x" [y]="touch.y" />
+   }
+}

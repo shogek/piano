@@ -1,4 +1,5 @@
-import { type ComponentFixture } from '@angular/core/testing'
+import { type ComponentFixture, TestBed } from '@angular/core/testing'
+import { Feedback } from '@shared/feedback'
 import { getKeys, query, render, touch } from '@test-helpers'
 import { App } from './app'
 
@@ -58,26 +59,26 @@ describe('App', () => {
       // Arrange
       const fixture = await startGame(pick)
       touch(fixture, getKeys(fixture, whiteKey)[0])
-      wait(fixture, 800)
+      wait(fixture, 500)
 
       // Act
       touch(fixture, getKeys(fixture, blackKey)[0])
       touch(fixture, getKeys(fixture, 'Fa')[0])
       const result = shown(fixture)
-      wait(fixture, 800)
+      wait(fixture, 500)
 
       // Assert
       expect(result).toBe(`${note} right`)
       expect(shown(fixture)).toBe(whiteKey)
    })
 
-   it('should ask for another note 0.8 seconds after the right key', async () => {
+   it('should ask for another note half a second after the right key', async () => {
       // Arrange
       const fixture = await startGame()
       touch(fixture, getKeys(fixture, 'Do')[0])
 
       // Act
-      wait(fixture, 799)
+      wait(fixture, 499)
       const justBefore = shown(fixture)
       wait(fixture, 1)
 
@@ -105,19 +106,49 @@ describe('App', () => {
       // Arrange
       const fixture = await startGame()
       touch(fixture, getKeys(fixture, 'Do')[0])
-      wait(fixture, 500)
+      wait(fixture, 300)
 
       // Act
       touch(fixture, getKeys(fixture, 'Fa')[0])
       touch(fixture, getKeys(fixture, 'Do')[0])
       const afterMoreKeys = shown(fixture)
-      wait(fixture, 300)
+      wait(fixture, 200)
       const next = shown(fixture)
-      wait(fixture, 800)
+      wait(fixture, 500)
 
       // Assert
       expect(afterMoreKeys).toBe('Do right')
       expect(next).toBe('Do♯')
       expect(shown(fixture)).toBe('Do♯')
+   })
+   it('should vibrate twice for a wrong key and briefly for the right one', async () => {
+      // Arrange
+      const vibrate = vi.spyOn(TestBed.inject(Feedback), 'vibrate')
+      const fixture = await startGame()
+
+      // Act
+      touch(fixture, getKeys(fixture, 'Fa')[0])
+      touch(fixture, getKeys(fixture, 'Do')[0])
+      touch(fixture, getKeys(fixture, 'Do')[0])
+
+      // Assert
+      expect(vibrate.mock.calls).toEqual([[[40, 60, 40]], [20]])
+   })
+
+   it('should throw sparks from the right key only, which outlast its note', async () => {
+      // Arrange
+      const fixture = await startGame()
+
+      // Act
+      touch(fixture, getKeys(fixture, 'Fa')[0])
+      const afterWrongKey = query(fixture, 'app-sparks')
+      touch(fixture, getKeys(fixture, 'Do')[0])
+      const afterRightKey = query(fixture, 'app-sparks')
+      wait(fixture, 500)
+
+      // Assert
+      expect(afterWrongKey).toBeNull()
+      expect(afterRightKey).not.toBeNull()
+      expect(query(fixture, 'app-sparks')).toBe(afterRightKey)
    })
 })

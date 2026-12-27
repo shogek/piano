@@ -1,13 +1,21 @@
 @for (octave of octaves; track octave) {
    <div class="octave">
       @for (key of keys; track key) {
+         @let index = octave * keys.length + $index;
          <button
             appHeldKey
             type="button"
             [class]="isBlack(key) ? 'black-key' : 'white-key'"
             [attr.aria-label]="key.join(' / ')"
-            (pointerdown)="touched.emit(key)"
-         ></button>
+            (pointerdown)="touchKey(key, index, $event)"
+         >
+            <!-- Drawn anew on each touch, so its animation starts from the beginning. -->
+            @for (touch of [lastTouch()]; track touch) {
+               @if (touch?.index === index) {
+                  <span class="flash" [class]="touch?.isRight ? 'is-right' : 'is-wrong'"></span>
+               }
+            }
+         </button>
       }
    </div>
 }

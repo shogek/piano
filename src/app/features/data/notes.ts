@@ -1,6 +1,21 @@
 /** A key by its names: one for a white key, two for a black one. */
 export type PianoKey = readonly string[]
 
+/** A finger, or the mouse, on a piano key. */
+export interface KeyTouch {
+   readonly key: PianoKey
+   /** Which of the drawn keys it is, counted from the left: each name is there once per octave. */
+   readonly index: number
+   /** Where on the screen it is, in pixels. */
+   readonly x: number
+   readonly y: number
+}
+
+/** A touch, and whether its key was the one to find. */
+export interface CheckedTouch extends KeyTouch {
+   readonly isRight: boolean
+}
+
 /** The keys of one octave, from left to right. */
 export const KEYS: readonly PianoKey[] = [
    ['Do'],

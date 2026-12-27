@@ -4,6 +4,15 @@
 
 <dialog #dialog>
    <div class="content">
+      <label>
+         <input
+            #sound
+            type="checkbox"
+            [checked]="settings.sound()"
+            (change)="settings.sound.set(sound.checked)"
+         />
+         Sound
+      </label>
       <h2>Theme</h2>
       @for (theme of themes; track theme) {
          <label>
