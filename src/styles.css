@@ -71,3 +71,11 @@ body {
       transform: translateX(6px);
    }
 }
+
+/* For the next note and the growing streak. */
+@keyframes pop-in {
+   from {
+      opacity: 0;
+      transform: scale(0.5);
+   }
+}

@@ -1,0 +1,11 @@
+<!-- Drawn anew for each length, so its animation starts from the beginning. -->
+@for (length of [streak.length()]; track length) {
+   @if (length > 0) {
+      <p class="count">{{ length }} in a row</p>
+   }
+}
+@if (streak.isNewBest()) {
+   <p>New best!</p>
+} @else if (streak.best() > 0) {
+   <p>Best {{ streak.best() }}</p>
+}

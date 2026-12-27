@@ -59,13 +59,6 @@ app-cross-icon {
    }
 }
 
-@keyframes pop-in {
-   from {
-      opacity: 0;
-      transform: scale(0.5);
-   }
-}
-
 @keyframes jump {
    40% {
       transform: translateY(-0.15em) scale(1.2);

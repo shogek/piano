@@ -12,4 +12,13 @@ describe('Sparks', () => {
       expect(directions).toHaveLength(12)
       expect(directions.slice(0, 3)).toEqual(['0deg', '30deg', '60deg'])
    })
+
+   it('should throw twice as many for a celebration', async () => {
+      // Act
+      const sparks: HTMLElement = (await render(Sparks, { x: 0, y: 0, isBig: true })).nativeElement
+
+      // Assert
+      expect(sparks.children).toHaveLength(24)
+      expect(sparks.classList).toContain('is-big')
+   })
 })

@@ -1,5 +1,6 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing'
 import { Feedback } from '@shared/feedback'
+import { Streak } from '@shared/streak'
 import { getKeys, query, render, touch } from '@test-helpers'
 import { App } from './app'
 
@@ -150,5 +151,45 @@ describe('App', () => {
       expect(afterWrongKey).toBeNull()
       expect(afterRightKey).not.toBeNull()
       expect(query(fixture, 'app-sparks')).toBe(afterRightKey)
+   })
+
+   it('should count the notes found on the first try, until a wrong key', async () => {
+      // Arrange
+      const fixture = await startGame()
+      const streak = TestBed.inject(Streak)
+      const findNote = (key: string) => {
+         touch(fixture, getKeys(fixture, key)[0])
+         wait(fixture, 500)
+         return streak.length()
+      }
+
+      // Act
+      const lengths = [
+         findNote('Do'),
+         findNote('Do♯ / Re♭'),
+         findNote('Fa'), // Wrong: it asks for Do.
+         findNote('Do'), // Right, but not on the first try.
+         findNote('Do♯ / Re♭'),
+      ]
+
+      // Assert
+      expect(lengths).toEqual([1, 2, 0, 0, 1])
+      expect(streak.best()).toBe(2)
+   })
+
+   it('should throw bigger sparks when the streak is celebrated', async () => {
+      // Arrange
+      vi.spyOn(TestBed.inject(Streak), 'extend').mockReturnValueOnce(false).mockReturnValue(true)
+      const fixture = await startGame()
+
+      // Act
+      touch(fixture, getKeys(fixture, 'Do')[0])
+      const first = query(fixture, 'app-sparks')?.className
+      wait(fixture, 500)
+      touch(fixture, getKeys(fixture, 'Do♯ / Re♭')[0])
+
+      // Assert
+      expect(first).toBe('')
+      expect(query(fixture, 'app-sparks')?.className).toBe('is-big')
    })
 })

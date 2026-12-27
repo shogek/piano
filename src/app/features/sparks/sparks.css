@@ -20,6 +20,18 @@ span:nth-child(even) {
    --distance: 100px;
 }
 
+/* Further, but in portrait still on the screen for most. */
+:host(.is-big) span {
+   --distance: 240px;
+
+   height: 44px;
+   animation-duration: 1200ms;
+}
+
+:host(.is-big) span:nth-child(even) {
+   --distance: 150px;
+}
+
 /* Far enough to come out from under the finger. */
 @keyframes fly {
    70% {

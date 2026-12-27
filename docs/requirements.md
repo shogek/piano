@@ -29,18 +29,25 @@ Teach which piano key plays which note, by name: Do, Re, Mi, Fa, Sol, La, Si, an
 13. If the phone asks for less motion, nothing shakes, jumps, spreads or throws sparks. The colors, the sound and the vibration stay.
 14. Browsers block sound and vibration until the first finger lifts, so those of the first touch come then.
 
+## Streak
+
+15. The top left corner counts the notes found in a row on the first try: "3 in a row". A wrong key ends the streak, and finding that note afterwards does not count.
+16. Below it stands the longest streak ever: "Best 12", or "New best!" while the streak is longer than any before it. Neither line shows while it would say 0.
+17. The sparks are more and fly further at 10, 25 and 50 in a row, and once when a streak beats the best one.
+18. The best streak is saved on the phone. The current one ends when the game is closed.
+
 ## Logo and home screen
 
-15. The logo is three white keys and two black ones on a dark rounded square, with the middle white key green. It is the icon of the browser tab and of the phone's home screen. The game itself does not show it.
-16. Opened from the phone's home screen, the game hides the browser's address bar.
+19. The logo is three white keys and two black ones on a dark rounded square, with the middle white key green. It is the icon of the browser tab and of the phone's home screen. The game itself does not show it.
+20. Opened from the phone's home screen, the game hides the browser's address bar.
 
 ## Settings
 
-17. A button showing a cog, in the top right corner, opens a small dialog with a checkbox that turns the **Sound** of the keys off and on, which is on at first, and the theme as three radio buttons: **Light**, **Dark** and **System**. A choice applies at once, is remembered, and leaves the dialog open. Escape, the phone's back gesture or a tap outside the dialog closes it.
-18. **System** is the default theme. It follows the phone's setting, also when that changes while the game is open.
-19. In the dark theme the whole screen is dark: the white keys are dark grey, and the black keys are darker still. The browser's address bar takes the color of the page in both themes.
-20. Opened from the phone's home screen, the game starts with a dark screen in either theme, because that color cannot follow the theme.
+21. A button showing a cog, in the top right corner, opens a small dialog with a checkbox that turns the **Sound** of the keys off and on, which is on at first, and the theme as three radio buttons: **Light**, **Dark** and **System**. A choice applies at once, is remembered, and leaves the dialog open. Escape, the phone's back gesture or a tap outside the dialog closes it.
+22. **System** is the default theme. It follows the phone's setting, also when that changes while the game is open.
+23. In the dark theme the whole screen is dark: the white keys are dark grey, and the black keys are darker still. The browser's address bar takes the color of the page in both themes.
+24. Opened from the phone's home screen, the game starts with a dark screen in either theme, because that color cannot follow the theme.
 
 ## Not part of the game
 
-Scores and saved progress.
+Points, time limits and progress for each key.
